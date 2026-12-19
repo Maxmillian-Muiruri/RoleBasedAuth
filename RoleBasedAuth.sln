@@ -1,6 +1,6 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.0.0
+# Visual Studio Version 18
+VisualStudioVersion = 18.14.12504.191 insiders
 MinimumVisualStudioVersion = 16.0.0.0
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RoleBasedAuth.Server", "Server\RoleBasedAuth.Server.csproj", "{E8D17A1D-A109-4D9E-A923-9C28AA863E44}"
 EndProject
@@ -18,18 +18,6 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|x64.Build.0 = Debug|Any CPU
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|x86.Build.0 = Debug|Any CPU
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|x64.ActiveCfg = Release|Any CPU
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|x64.Build.0 = Release|Any CPU
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|x86.ActiveCfg = Release|Any CPU
-		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|x86.Build.0 = Release|Any CPU
 		{E8D17A1D-A109-4D9E-A923-9C28AA863E44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{E8D17A1D-A109-4D9E-A923-9C28AA863E44}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E8D17A1D-A109-4D9E-A923-9C28AA863E44}.Debug|x64.ActiveCfg = Debug|Any CPU
@@ -42,6 +30,18 @@ Global
 		{E8D17A1D-A109-4D9E-A923-9C28AA863E44}.Release|x64.Build.0 = Release|Any CPU
 		{E8D17A1D-A109-4D9E-A923-9C28AA863E44}.Release|x86.ActiveCfg = Release|Any CPU
 		{E8D17A1D-A109-4D9E-A923-9C28AA863E44}.Release|x86.Build.0 = Release|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|x64.Build.0 = Debug|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Debug|x86.Build.0 = Debug|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|x64.ActiveCfg = Release|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|x64.Build.0 = Release|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|x86.ActiveCfg = Release|Any CPU
+		{E8D224EF-EACA-4282-9229-999D6C65FD7E}.Release|x86.Build.0 = Release|Any CPU
 		{6EA16717-E49A-4FBC-A04F-1C580529DF34}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6EA16717-E49A-4FBC-A04F-1C580529DF34}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6EA16717-E49A-4FBC-A04F-1C580529DF34}.Debug|x64.ActiveCfg = Debug|Any CPU

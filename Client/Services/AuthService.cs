@@ -48,6 +48,20 @@ namespace RoleBasedAuth.Client.Services
             _httpClient.DefaultRequestHeaders.Authorization = null;
         }
 
+        public async Task<RegisterResult> ForgotPassword(ResetPasswordDto model)
+        {
+            var response = await _httpClient.PostAsJsonAsync("api/login/forgotpassword", model);
+            var result = await response.Content.ReadFromJsonAsync<RegisterResult>();
+            return result!;
+        }
+
+        public async Task<RegisterResult> ResetForgotPassword(ResetPasswordDto model)
+        {
+            var response = await _httpClient.PostAsJsonAsync("api/login/resetforgotpassword", model);
+            var result = await response.Content.ReadFromJsonAsync<RegisterResult>();
+            return result!;
+        }
+
     }
 }
 

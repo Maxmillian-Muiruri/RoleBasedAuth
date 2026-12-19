@@ -1,8 +1,11 @@
 ﻿using JWTDemo.Shared.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.IdentityModel.Tokens;
 using RoleBasedAuth.Server.Data;
+using RoleBasedAuth.Server.Models;
+using RoleBasedAuth.Server.Service;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -15,12 +18,16 @@ namespace RoleBasedAuth.Server.Controllers
     {
         private readonly IConfiguration _configuration;
         private readonly SignInManager<IdentityUser> _signInManager;
+        private readonly UserManager<IdentityUser> _userManager;
 
+
+        private readonly IEmailService _emailService;
         public LoginController(IConfiguration configuration, SignInManager<IdentityUser> signInManager)
         {
             _configuration = configuration;
             _signInManager = signInManager;
         }
+
 
         [HttpPost]
         public async Task<IActionResult> Login([FromBody] LoginModel login)
@@ -52,5 +59,66 @@ namespace RoleBasedAuth.Server.Controllers
 
             return Ok(new LoginResult { Successful = true, Token = new JwtSecurityTokenHandler().WriteToken(token) });
         }
+
+        [HttpPost("forgotpassword")]
+        public async Task<IActionResult> ForgotPassword([FromBody] ResetPasswordDto model)
+        {
+            if (string.IsNullOrWhiteSpace(model.Email))
+                return BadRequest(new RegisterResult { Successful = false, Errors = new[] { "Email is required." } });
+
+            var user = await _userManager.FindByEmailAsync(model.Email);
+            if (user == null)
+                return BadRequest(new RegisterResult { Successful = false, Errors = new[] { "No user found with this email." } });
+
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+            var encodedToken = Encoding.UTF8.GetBytes(token);
+            var validToken = WebEncoders.Base64UrlEncode(encodedToken);
+
+            var url = $"{_configuration["AppUrl"]}/resetforgotpassword?email={Uri.EscapeDataString(user.Email!)}&token={validToken}";
+
+            var emailRequest = new RequestDto
+            {
+                To = user.Email,
+                Subject = "Reset your password",
+                Message = $"<h1>Password Reset</h1><p>Please reset your password by <a href='{url}'>clicking here</a>.</p>"
+            };
+
+            var mailResult = await _emailService.SendEmail(emailRequest);
+            if (mailResult.Contains("Mail Sent"))
+                return Ok(new RegisterResult { Successful = true });
+
+            return BadRequest(new RegisterResult
+            {
+                Successful = false,
+                Errors = new[] { "Failed to send reset email: " + mailResult }
+            });
+        }
+
+
+
+        [HttpPost("resetforgotpassword")]
+        public async Task<IActionResult> ResetForgotPassword([FromBody] ResetPasswordDto model)
+        {
+            if (string.IsNullOrWhiteSpace(model.Email) || string.IsNullOrWhiteSpace(model.Token) || string.IsNullOrWhiteSpace(model.Password))
+                return BadRequest(new RegisterResult { Successful = false, Errors = new[] { "Invalid password reset request." } });
+
+            var user = await _userManager.FindByEmailAsync(model.Email);
+            if (user == null)
+                return BadRequest(new RegisterResult { Successful = false, Errors = new[] { "User not found." } });
+
+            var decodedTokenBytes = WebEncoders.Base64UrlDecode(model.Token);
+            var normalToken = Encoding.UTF8.GetString(decodedTokenBytes);
+
+            var result = await _userManager.ResetPasswordAsync(user, normalToken, model.Password);
+            if (result.Succeeded)
+                return Ok(new RegisterResult { Successful = true });
+
+            return BadRequest(new RegisterResult
+            {
+                Successful = false,
+                Errors = result.Errors.Select(e => e.Description)
+            });
+        }
+
     }
 }
